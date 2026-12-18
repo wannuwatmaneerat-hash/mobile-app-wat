@@ -1,0 +1,390 @@
+/* =========================================================
+   Layout: Bento Grid System, Mobile-First Shell & Responsive Navigation
+   ========================================================= */
+.demo-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 7px var(--space-3);
+  background: linear-gradient(90deg, #dcfce7 0%, #ecfdf5 50%, #dcfce7 100%);
+  color: var(--color-demo);
+  border-bottom: 1px solid var(--color-demo-border);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+.demo-ribbon__badge {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-ribbon__badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #86efac;
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 36px);
+}
+
+/* Sticky Glassmorphism Top Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-header__inner {
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.app-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.app-header__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-header__desktop-nav {
+  display: none;
+}
+
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* Main Content Area */
+.app-main {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) calc(var(--bottom-nav-height) + var(--space-6));
+  flex: 1;
+}
+
+.app-main--no-bottom-nav {
+  padding-bottom: var(--space-8);
+}
+
+.page-section-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ========== Bento Grids Architecture ========== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.bento-grid--2col-mobile {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bento-span-full {
+  grid-column: 1 / -1;
+}
+
+/* Storefront Bento Product Grid: 2 คอลัมน์บนมือถือตาม Wireframe 5.1 */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* 2-Column Adaptive Bento Layout */
+.two-col-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* Slide-over Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 38, 24, 0.42);
+  backdrop-filter: blur(3px);
+  z-index: 60;
+  transition: opacity 0.25s ease;
+}
+
+.app-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(310px, 84vw);
+  background: var(--color-surface);
+  z-index: 70;
+  transform: translateX(-100%);
+  transition: transform 0.32s var(--ease-bento);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  border-right: 1px solid var(--color-border);
+}
+
+.app-drawer.is-open {
+  transform: translateX(0);
+}
+
+.drawer__head {
+  padding: var(--space-4);
+  background: linear-gradient(135deg, var(--color-primary-soft) 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer__body {
+  padding: var(--space-3);
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.drawer__link:hover,
+.drawer__link.is-active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  text-decoration: none;
+  transform: translateX(3px);
+}
+
+.drawer__divider {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-2) 0;
+}
+
+/* Mobile Bottom Navigation (Glass Mint Bar) */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bottom-nav-height);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 40;
+  box-shadow: 0 -4px 16px rgba(21, 128, 61, 0.08);
+}
+
+.bottom-nav[hidden] {
+  display: none;
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  padding: var(--space-1);
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s var(--ease-bento);
+}
+
+.bottom-nav__item:hover {
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.bottom-nav__item.is-active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.bottom-nav__item.is-active::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  width: 24px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+.bottom-nav__badge {
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 22px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  font-weight: 700;
+  animation: badgePop 0.35s var(--ease-bento);
+}
+
+/* Tablet (>= 640px) */
+@media (min-width: 640px) {
+  .app-main {
+    padding: var(--space-5) var(--space-5) calc(var(--bottom-nav-height) + var(--space-6));
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .bento-col-6 { grid-column: span 6; }
+  .bento-col-3 { grid-column: span 3; }
+  .bento-col-4 { grid-column: span 3; }
+  .bento-col-8 { grid-column: span 6; }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+/* Desktop (>= 960px): True 12-Column Asymmetric Bento Grids */
+@media (min-width: 960px) {
+  .app-header__inner {
+    padding: 0 var(--space-5);
+  }
+
+  .app-header__desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .app-main {
+    padding: var(--space-6) var(--space-5) var(--space-8);
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .bento-col-12 { grid-column: span 12; }
+  .bento-col-8 { grid-column: span 8; }
+  .bento-col-7 { grid-column: span 7; }
+  .bento-col-6 { grid-column: span 6; }
+  .bento-col-5 { grid-column: span 5; }
+  .bento-col-4 { grid-column: span 4; }
+  .bento-col-3 { grid-column: span 3; }
+
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .two-col-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .two-col-layout--equal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}

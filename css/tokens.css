@@ -1,0 +1,87 @@
+/* =========================================================
+   Design Tokens: โทนสี เขียว - ขาว - เขียวอ่อน (Bento Grid Theme)
+   ========================================================= */
+:root {
+  /* สีหลักโทนเขียว (Emerald & Forest Green) */
+  --color-primary: #15803d;
+  --color-primary-hover: #166534;
+  --color-primary-bright: #10b981;
+  --color-primary-soft: #ecfdf5;
+  --color-primary-tint: #dcfce7;
+  --color-primary-border: #bbf7d0;
+
+  /* สีพื้นหลังและพื้นผิว (ขาว - เขียวอ่อนละมุน) */
+  --color-bg: #f3faf6;
+  --color-surface: #ffffff;
+  --color-surface-soft: #eef9f2;
+  --color-surface-muted: #e6f4ec;
+  --color-border: #d5ebde;
+  --color-border-strong: #a7d7bc;
+
+  /* สีตัวอักษร (คอนทราสต์สูงอ่านง่าย) */
+  --color-text: #0d2618;
+  --color-text-secondary: #335542;
+  --color-text-muted: #5b7c69;
+  --color-text-inverse: #ffffff;
+
+  /* สีสถานะคำสั่งซื้อและความหมาย */
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-success-border: #86efac;
+
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+
+  --color-info: #047857;
+  --color-info-bg: #ecfdf5;
+  --color-info-border: #a7f3d0;
+
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+
+  --color-demo: #166534;
+  --color-demo-bg: #e7f7ed;
+  --color-demo-border: #a7e3be;
+
+  /* ฟอนต์และขนาดตัวอักษร */
+  --font-sans: 'Noto Sans Thai', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
+  /* ระยะห่าง */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* ความโค้งสไตล์ Bento Grid */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* เงาโทนเขียวนุ่มนวล */
+  --shadow-sm: 0 2px 8px rgba(21, 128, 61, 0.05);
+  --shadow-bento: 0 6px 20px rgba(20, 83, 45, 0.07);
+  --shadow-bento-hover: 0 14px 30px rgba(21, 128, 61, 0.13);
+  --shadow-lg: 0 18px 40px rgba(13, 38, 24, 0.16);
+
+  /* Animation Curves */
+  --ease-bento: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ขนาดพื้นที่ระบบนำทางและคอนเทนเนอร์ */
+  --header-height: 60px;
+  --bottom-nav-height: 68px;
+  --container-max: 1180px;
+  --touch-target: 44px;
+}
